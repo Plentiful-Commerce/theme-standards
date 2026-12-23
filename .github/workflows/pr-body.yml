@@ -21,8 +21,9 @@ jobs:
     steps:
       # Dependabot and Renovate can't fill in the org template. Their PRs still need Jocelyn's
       # approval, so the check passes for them instead of blocking every one.
+      # The conditions need ${{ }}: YAML reads a bare leading `!` as a tag.
       - name: Skip for Dependabot and Renovate
-        if: contains(fromJSON('["dependabot[bot]", "renovate[bot]"]'), github.event.pull_request.user.login)
+        if: ${{ contains(fromJSON('["dependabot[bot]", "renovate[bot]"]'), github.event.pull_request.user.login) }}
         run: echo "Opened by a dependency bot; the PR description check doesn't apply."
       # Only package.json, to read the pinned theme-standards version. No install.
       - if: ${{ !contains(fromJSON('["dependabot[bot]", "renovate[bot]"]'), github.event.pull_request.user.login) }}
