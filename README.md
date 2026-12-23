@@ -147,6 +147,18 @@ vintage-era themes), and `/setup-repo` leaves them out for everything else:
 There is no PR template here. Repos use the org-wide one in `Plentiful-Commerce/.github`; a
 repo-level `pull_request_template.md` would replace it entirely.
 
+## Renovate presets
+
+`renovate/` holds the shared [Renovate](https://docs.renovatebot.com/) config. It isn't part of the
+npm package: Renovate reads it from `main`, so a merge here applies to every repo that uses it.
+
+| Preset | For | What it does |
+|---|---|---|
+| `renovate/shopify-theme` | Client theme repos | The base, plus: Encore, Babel and the loaders move together; Sass stays on 1; Node moves only to an LTS. Dependabot keeps the security fixes |
+| `renovate/base` | Every other repo | Minor and patch versions in one PR a month; major versions wait in the Dependency Dashboard issue until ticked. Nothing merges by itself |
+
+A repo's `renovate.json` is one line: `"extends": ["github>Plentiful-Commerce/theme-standards//renovate/shopify-theme"]`.
+
 Every repo uses npm: `npm ci` in CI against a committed `package-lock.json`.
 
 ## Adopting it in a repo
