@@ -110,7 +110,7 @@ jobs:
       - name: Run Theme Check
         run: |
           set +e
-          npx --yes @shopify/cli@4.9.4 theme check --output json > tc.json 2>tc.err
+          npx --yes @shopify/cli@5.2.8 theme check --output json > tc.json 2>tc.err
           status=$?
           set -e
           if [ ! -s tc.json ] || ! node -e 'JSON.parse(require("fs").readFileSync("tc.json","utf8"))' 2>/dev/null; then
@@ -129,11 +129,9 @@ jobs:
               console.log("Theme Check whole-repo offenses: (no valid tc.json)");
               process.exit(0);
             }
-            if (!Array.isArray(d)) {
-              console.log("Theme Check whole-repo offenses: (unexpected format)", typeof d);
-              process.exit(0);
-            }
-            const o = d.flatMap((f) => f.offenses || []);
+            // CLI 5 prints { issues: [...] }; the fallback above writes [].
+            if (d.error) console.log("Theme Check failed:", d.error.message);
+            const o = d.issues || [];
             const s = {};
             o.forEach((x) => (s[x.severity] = (s[x.severity] || 0) + 1));
             console.log("Theme Check whole-repo offenses:", JSON.stringify(s));
