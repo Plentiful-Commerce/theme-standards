@@ -110,7 +110,7 @@ jobs:
       - name: Run Theme Check
         run: |
           set +e
-          npx --yes @shopify/cli@4.9.4 theme check --output json > tc.json 2>tc.err
+          npx --yes @shopify/cli@5.2.8 theme check --output json > tc.json 2>tc.err
           status=$?
           set -e
           if [ ! -s tc.json ] || ! node -e 'JSON.parse(require("fs").readFileSync("tc.json","utf8"))' 2>/dev/null; then
