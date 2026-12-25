@@ -157,6 +157,8 @@ npm package: Renovate reads it from `main`, so a merge here applies to every rep
 | `renovate/shopify-theme` | Client theme repos | The base, plus: Encore, Babel and the loaders move together; Sass stays on 1; Node moves only to an LTS. Dependabot keeps the security fixes |
 | `renovate/base` | Every other repo | Minor and patch versions in one PR a month; major versions wait in the Dependency Dashboard issue until ticked. Nothing merges by itself |
 
+This repo's own `renovate.json` also covers the Shopify CLI version in `lint.yml` and Node in the shared workflows. A lint tool PR here reaches the client repos with the next release.
+
 A repo's `renovate.json` is one line: `"extends": ["github>Plentiful-Commerce/theme-standards//renovate/shopify-theme"]`.
 
 Every repo uses npm: `npm ci` in CI against a committed `package-lock.json`.
@@ -244,9 +246,9 @@ Every repo runs three workflows from here, each called at `main` by a short call
 |---|---|---|
 | `.github/workflows/lint.yml` | `lint.yml` | The lint gate, below |
 | `.github/workflows/compile-assets.yml` | `compile-assets.yml` | On a push to the default branch, builds `assets/entry-*` and commits them with the repo's deploy key |
-| `.github/workflows/pr-body.yml` | `pr-body.yml` | Fails a PR whose description doesn't follow the org template, using the repo's pinned version of `pc-pr-body-check`. Passes for PRs opened by Dependabot, which can't fill in the template |
+| `.github/workflows/pr-body.yml` | `pr-body.yml` | Fails a PR whose description doesn't follow the org template, using the repo's pinned version of `pc-pr-body-check`. Passes for PRs opened by Dependabot or Renovate, which can't fill in the template |
 
-The action versions and the Node version (24) are set only here, so bumping them is one PR in this repo. `main` here is protected: a change needs a PR and Jocelyn's approval, because `compile-assets` runs with every client repo's deploy key.
+The action versions and the Node version are set only here, so bumping them is one PR in this repo. `main` here is protected: a change needs a PR and Jocelyn's approval, because `compile-assets` runs with every client repo's deploy key.
 
 ### Lint
 

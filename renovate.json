@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "This repo sets the versions every client repo follows, so it uses the theme preset for templates/configs and adds what only lives here.",
+  "extends": ["github>Plentiful-Commerce/theme-standards//renovate/shopify-theme"],
+  "customManagers": [
+    {
+      "description": "The Shopify CLI that runs Theme Check in every repo's CI.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["(?<depName>@shopify/cli)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "description": "Node in the shared workflows, in the same PR as the template's .nvmrc.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["node-version: (?<currentValue>\\d+)\\s"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Client repos take this from the template; here it is ours to move.",
+      "matchPackageNames": ["eslint-webpack-plugin"],
+      "enabled": true
+    },
+    {
+      "matchPackageNames": ["stylelint", "stylelint-config-standard"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Stylelint",
+      "groupSlug": "stylelint"
+    },
+    {
+      "description": "Its own PR: a CLI release can change Theme Check in every repo at once.",
+      "matchPackageNames": ["@shopify/cli"],
+      "groupName": "Shopify CLI in CI",
+      "groupSlug": "shopify-cli",
+      "prBodyNotes": ["Before merging: test it from one client repo's PR. Afterwards move the builder and pc-brain to the same version; the Monday check on pc-brain reports them until they match."]
+    }
+  ]
+}

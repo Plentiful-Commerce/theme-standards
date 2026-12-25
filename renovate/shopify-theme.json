@@ -8,7 +8,7 @@
     {
       "description": "engines.node, written as >=<major>. The npm manager leaves it alone because a newer Node already satisfies it.",
       "customType": "regex",
-      "managerFilePatterns": ["/^package\\.json$/"],
+      "managerFilePatterns": ["/^(templates/configs/)?package\\.json$/"],
       "matchStrings": ["\"engines\":\\s*\\{\\s*\"node\":\\s*\">=(?<currentValue>\\d+)\""],
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version",
