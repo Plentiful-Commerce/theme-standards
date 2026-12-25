@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared by every Plentiful Commerce repo on Renovate. Major versions wait in the Dependency Dashboard issue until someone ticks them; the rest comes as one PR a month. Nothing merges by itself.",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Amsterdam",
+  "semanticCommits": "disabled",
+  "automerge": false,
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "One PR a month for minor and patch versions.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "minor and patch updates",
+      "groupSlug": "minor-and-patch",
+      "schedule": ["* * 1-3 * *"]
+    },
+    {
+      "description": "Major versions open a PR only after they are ticked in the dashboard.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

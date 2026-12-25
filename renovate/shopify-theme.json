@@ -1,0 +1,57 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Client theme repos. Security fixes stay with Dependabot, which also fixes indirect packages; Renovate handles version upgrades and Node.",
+  "extends": ["github>Plentiful-Commerce/theme-standards//renovate/base"],
+  "enabledManagers": ["npm", "nvm", "custom.regex"],
+  "vulnerabilityAlerts": { "enabled": false },
+  "customManagers": [
+    {
+      "description": "engines.node, written as >=<major>. The npm manager leaves it alone because a newer Node already satisfies it.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^(templates/configs/)?package\\.json$/"],
+      "matchStrings": ["\"engines\":\\s*\\{\\s*\"node\":\\s*\">=(?<currentValue>\\d+)\""],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Set by theme-standards: released with internal-claude's bump.sh, or compared with the templates by the weekly drift check. npm is the version bundled with Node.",
+      "matchPackageNames": ["@plentiful/theme-standards", "eslint-webpack-plugin", "npm"],
+      "enabled": false
+    },
+    {
+      "description": "The npm manager's own copy of engines.node; the custom manager above handles it.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "description": "Encore, Babel and the loaders depend on each other's major versions, so they move in one PR.",
+      "matchPackageNames": ["@symfony/webpack-encore", "@babel/**", "sass-loader", "postcss-loader"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "build tools (Encore, Babel, loaders)",
+      "groupSlug": "build-tools"
+    },
+    {
+      "matchPackageNames": ["postcss-import", "postcss-preset-env"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "PostCSS plugins",
+      "groupSlug": "postcss-plugins"
+    },
+    {
+      "description": "Encore supports Sass 1 only. Remove this once an Encore release accepts Sass 2.",
+      "matchPackageNames": ["sass"],
+      "allowedVersions": "<2"
+    },
+    {
+      "description": "A new Node LTS. Move the theme-standards template first, then tick this in each repo.",
+      "matchPackageNames": ["node"],
+      "groupName": "Node LTS",
+      "groupSlug": "node-lts",
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": ["Before merging: set `packageManager` in `package.json` to the npm version in theme-standards' template, then run `npm install --package-lock-only` with that Node so the lockfile matches."]
+    }
+  ]
+}
