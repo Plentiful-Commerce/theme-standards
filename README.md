@@ -20,7 +20,7 @@ Canonical lint/format/Theme Check configs + the custom `pc-lint` checks for ever
 
 | Path | Purpose |
 |---|---|
-| `prettier.json` | Prettier config (+ `@shopify/prettier-plugin-liquid`) |
+| `prettier.json` | Prettier config (+ `@shopify/prettier-plugin-liquid`). Leaves `*.js.liquid`, `*.css.liquid` and `*.scss.liquid` untouched (`rangeEnd: 0`): the plugin reads them as HTML and joins lines, so a `//` comment swallows the code after it |
 | `eslint/index.mjs` | Shared ESLint flat config (ESLint 10, `@babel/eslint-parser`, prettier-compatible, Node globals for root `*.config.js`) |
 | `stylelint/index.json` | Stylelint config (rem-not-px, `!important` warnings) |
 | `lint-staged/index.mjs` | The lint-staged config the pre-commit hook runs (Prettier, ESLint `--fix`, Stylelint `--fix` on staged files) |
