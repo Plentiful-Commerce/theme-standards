@@ -3,5 +3,11 @@
   "printWidth": 100,
   "tabWidth": 2,
   "trailingComma": "es5",
-  "plugins": ["@shopify/prettier-plugin-liquid"]
+  "plugins": ["@shopify/prettier-plugin-liquid"],
+  "overrides": [
+    {
+      "files": ["*.js.liquid", "*.css.liquid", "*.scss.liquid"],
+      "options": { "rangeEnd": 0 }
+    }
+  ]
 }
