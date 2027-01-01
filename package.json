@@ -34,15 +34,15 @@
     "REPO-GUIDE.md"
   ],
   "dependencies": {
-    "@babel/core": "8.0.7",
-    "@babel/eslint-parser": "8.0.7",
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
     "@eslint/js": "10.0.1",
-    "@shopify/prettier-plugin-liquid": "1.11.2",
-    "eslint": "10.12.0",
-    "eslint-config-prettier": "10.1.8",
-    "globals": "17.13.0",
-    "lint-staged": "17.6.0",
-    "prettier": "3.9.10",
+    "@shopify/prettier-plugin-liquid": "1.11.9",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.1",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0"
   },
